@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b51225" />
+  <title>UrLogo Wallet | Demo Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--red:#c7192d;--red2:#981326;--ink:#171719;--paper:#fffdfb;--muted:#77747a;--line:#e9e4e1;--soft:#fff1f2;--green:#16834b;--shadow:0 18px 55px rgba(30,15,18,.10)}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f1ef;color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .topbar{position:relative;height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 max(22px,calc((100% - 1080px)/2));}
+    .brand{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;font-weight:900;letter-spacing:.3px;font-size:20px}
+    .brand-logo{display:block;height:42px;width:auto;max-height:100%;object-fit:contain}
+    .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--red);color:white;display:grid;place-items:center;font-weight:1000;transform:rotate(-5deg);box-shadow:3px 3px 0 #171719}
+    .demo-tag{position:absolute;right:max(22px,calc((100% - 1080px)/2));font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--red);border:1px solid #efb7bf;background:#fff7f8;border-radius:99px;padding:7px 11px}
+    main{max-width:1080px;margin:34px auto;padding:0 20px 50px}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:16px}
+    .eyebrow{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--red);text-transform:uppercase}
+    h1{font-size:clamp(27px,4vw,38px);margin:7px 0 4px;line-height:1.15;letter-spacing:-1px}
+    .sub{color:var(--muted);font-size:14px;margin:0}
+    .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:20px;align-items:start}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);overflow:hidden}
+    .card-inner{padding:25px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .card-head h2{font-size:17px;margin:0}
+    .step{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}
+    .orderbox{background:#faf7f5;border:1px dashed #d9d0cc;border-radius:13px;padding:16px;margin-bottom:20px}
+    .rowline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px}
+    .rowline span:first-child{color:var(--muted)}
+    .rowline strong{text-align:right}
+    .amount{font-size:34px;font-weight:950;letter-spacing:-1px;color:var(--red)}
+    .wallet{background:var(--ink);color:white;border-radius:15px;padding:18px 19px;margin:17px 0 20px;position:relative;overflow:hidden}
+    .wallet:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff24;border-radius:50%;right:-35px;top:-78px;box-shadow:0 0 0 18px #ffffff0a,0 0 0 38px #ffffff08}
+    .wallet-label{font-size:11px;color:#c9c5c6;letter-spacing:1.2px;font-weight:800}
+    .wallet-balance{font-size:31px;font-weight:900;margin-top:5px;position:relative;z-index:1}
+    .wallet-balance small{font-size:14px;color:#d0cbcc}
+    .btn{border:0;border-radius:12px;padding:14px 18px;font-weight:850;transition:.15s;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--red);color:white;box-shadow:0 5px 0 var(--red2)}
+    .btn-primary:hover{background:#ad1427}
+    .btn-dark{background:var(--ink);color:white}
+    .btn-light{background:#f3efed;color:var(--ink);border:1px solid var(--line)}
+    .btn-block{width:100%}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .notice{font-size:12px;line-height:1.6;color:var(--muted);margin:13px 0 0}
+    .side{padding:22px}
+    .side h3{font-size:15px;margin:0 0 14px}
+    .qr-wrap{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+    #qr{min-height:190px;display:grid;place-items:center}
+    #qr img{max-width:100%;height:auto}
+    .qr-caption{font-size:11px;color:var(--muted);line-height:1.55;margin-top:9px}
+    .side-note{display:flex;gap:10px;margin-top:17px;font-size:12px;color:var(--muted);line-height:1.6}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex:none}
+    .screen{display:none}
+    .screen.active{display:block}
+    .center{text-align:center;padding:36px 27px}
+    .symbol{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;background:var(--soft);color:var(--red);font-size:30px;font-weight:900}
+    .symbol.success{background:#e9f8ef;color:var(--green)}
+    .center h2{font-size:24px;margin:0 0 8px}
+    .center p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 auto 20px;max-width:390px}
+    .big-number{font-size:35px;font-weight:950;color:var(--red);margin:9px 0 18px}
+    .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+    .package{border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px 7px;font-weight:900;color:var(--ink)}
+    .package small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:3px}
+    .package.selected{border:2px solid var(--red);background:var(--soft);color:var(--red);padding:12px 6px}
+    .field-label{display:block;font-size:12px;font-weight:800;margin:16px 0 7px}
+    .field{width:100%;border:1px solid #ddd5d1;border-radius:11px;padding:13px 14px;background:#fff;outline:none}
+    .field:focus{border-color:var(--red);box-shadow:0 0 0 3px #c7192d18}
+    .receipt{background:#faf7f5;border:1px dashed #d8cfcb;border-radius:13px;padding:15px;margin:18px 0;text-align:left}
+    .receipt .rowline{font-size:12px}
+    .history{margin-top:20px}
+    .history summary{font-size:13px;font-weight:850;cursor:pointer;padding:14px 0}
+    .history-list{border-top:1px solid var(--line);max-height:180px;overflow:auto}
+    .history-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0ece9;font-size:12px}
+    .history-item small{display:block;color:var(--muted);margin-top:3px}
+    .positive{color:var(--green);font-weight:900}.negative{color:var(--red);font-weight:900}
+    .footer{text-align:center;color:#9b9695;font-size:11px;margin-top:23px}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#171719;color:white;padding:12px 17px;border-radius:10px;font-size:12px;transition:.2s;pointer-events:none;z-index:10}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .warning{background:#fff6e8;color:#88520a;border:1px solid #f1d6a9;border-radius:10px;padding:11px 13px;font-size:11px;line-height:1.55;margin-top:14px}
+    @media(max-width:760px){main{margin:23px auto}.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.side{order:2}.card-inner{padding:20px}.topbar{padding:0 17px;justify-content:space-between;gap:10px}.brand{justify-content:flex-start}.brand-logo{height:36px}.demo-tag{position:static;flex-shrink:0}}
+
+
+    /* UrLogo cinematic video background — presentation only */
+    body{position:relative;isolation:isolate;background:#2b0810}
+    .video-background{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#2b0810}
+    .video-background video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.82}
+    .video-background:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(55,4,17,.70),rgba(100,8,28,.44) 48%,rgba(20,4,9,.68));}
+    .topbar{background:rgba(255,253,251,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .hero h1,.hero .sub,.hero .step{color:#fff}
+    .hero .eyebrow{color:#ffd3da}
+    .card{background:rgba(255,253,251,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .footer{color:rgba(255,255,255,.82);text-shadow:0 1px 5px rgba(0,0,0,.35)}
+    @media(prefers-reduced-motion:reduce){.video-background video{display:none}.video-background{background:#4a0b1b url('assets/background-poster.jpg') center/cover no-repeat}}
+  </style>
+</head>
+<body>
+  <div class="video-background" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/background-poster.jpg" tabindex="-1">
+      <source src="assets/background.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-urlogo.png" alt="UrLogo" class="brand-logo">
+    </div>
+    <span class="demo-tag">DEMO WALLET</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div><div class="eyebrow">Simple • Secure • Simulated</div><h1>Payment, made simple.</h1><p class="sub">ระบบชำระเงินจำลองสำหรับบริการออกแบบโลโก้</p></div>
+      <span class="step" id="stepLabel">STEP 01 / PAYMENT</span>
+    </div>
+
+    <div class="layout">
+      <section class="card">
+        <div class="screen active" id="paymentScreen">
+          <div class="card-inner">
+            <div class="card-head"><h2>รายละเอียดการชำระเงิน</h2><span class="step">ORDER SUMMARY</span></div>
+            <div class="orderbox">
+              <div class="rowline"><span>ร้านค้า</span><strong>UrLogo</strong></div>
+              <div class="rowline"><span>หมายเลขคำสั่งซื้อ</span><strong id="orderId">ORD-20261225-001</strong></div>
+              <div class="rowline"><span>บริการ</span><strong>ออกแบบโลโก้</strong></div>
+              <div class="rowline"><span>ยอดที่ต้องชำระ</span><strong class="amount">฿400.00</strong></div>
+            </div>
+            <div class="wallet"><div class="wallet-label">YOUR WALLET BALANCE</div><div class="wallet-balance">฿<span id="balance">297.00</span> <small>THB</small></div></div>
+            <button class="btn btn-primary btn-block" id="payBtn" onclick="payOrder()">ชำระเงิน ฿400.00 <span>→</span></button>
+            <button class="btn btn-light btn-block" style="margin-top:12px" onclick="showScreen('topupScreen','TOP UP')">＋ เติมเงิน Wallet</button>
+            <p class="notice">การชำระเงินนี้เป็นการจำลองเท่านั้น ไม่มีการตัดเงินจริง</p>
+            <details class="history"><summary>ประวัติธุรกรรม</summary><div class="history-list" id="historyList"></div></details>
+          </div>
+        </div>
+
+        <div class="screen" id="insufficientScreen">
+          <div class="center"><div class="symbol">!</div><h2>ยอดเงินไม่เพียงพอ</h2><p>ยอดเงินใน Wallet ของคุณไม่เพียงพอสำหรับคำสั่งซื้อนี้ กรุณาเติมเงินก่อนดำเนินการต่อ</p><div class="receipt"><div class="rowline"><span>ยอดที่ต้องชำระ</span><strong>฿400.00</strong></div><div class="rowline"><span>ยอดเงินปัจจุบัน</span><strong id="shortBalance">฿297.00</strong></div><div class="rowline"><span>ยอดที่ขาด</span><strong class="negative" id="shortfall">฿103.00</strong></div></div><button class="btn btn-primary btn-block" onclick="showScreen('topupScreen','TOP UP')">เติมเงินตอนนี้ →</button><button class="btn btn-light btn-block" style="margin-top:11px" onclick="showScreen('paymentScreen','PAYMENT')">กลับหน้าชำระเงิน</button></div>
+        </div>
+
+        <div class="screen" id="topupScreen">
+          <div class="card-inner">
+            <div class="card-head"><h2>เติมเงิน Wallet</h2><span class="step">TOP UP</span></div>
+            <div class="wallet"><div class="wallet-label">CURRENT BALANCE</div><div class="wallet-balance">฿<span id="topupBalance">297.00</span> <small>THB</small></div></div>
+            <div style="font-size:12px;font-weight:850">เลือกจำนวนเงินที่ต้องการเติม</div>
+            <div class="packages" id="packages">
+              <button class="package" data-value="100" onclick="selectPackage(100,this)">฿100</button>
+              <button class="package" data-value="200" onclick="selectPackage(200,this)">฿200</button>
+              <button class="package" data-value="300" onclick="selectPackage(300,this)">฿300</button>
+              <button class="package" data-value="500" onclick="selectPackage(500,this)">฿500</button>
+              <button class="package" data-value="1000" onclick="selectPackage(1000,this)">฿1,000</button>
+            </div>
+            <label class="field-label" for="customAmount">หรือกรอกจำนวนเงินเอง (บาท)</label>
+            <input class="field" type="number" id="customAmount" min="1" max="100000" step="1" placeholder="ระบุจำนวนเงิน" oninput="clearPackage()" />
+            <button class="btn btn-primary btn-block" style="margin-top:18px" onclick="confirmTopup()">ยืนยันเติมเงิน →</button>
+            <button class="btn btn-light btn-block" style="margin-top:11px" onclick="showScreen('paymentScreen','PAYMENT')">กลับไปชำระเงิน</button>
+            <p class="notice">เติมเงินเป็นยอดจำลองภายในเบราว์เซอร์เท่านั้น</p>
+          </div>
+        </div>
+
+        <div class="screen" id="topupSuccessScreen">
+          <div class="center"><div class="symbol success">✓</div><h2>เติมเงินสำเร็จ!</h2><p>เพิ่มยอดเงินเข้า Wallet เรียบร้อยแล้ว</p><div class="big-number" id="addedAmount">+฿200.00</div><div class="receipt"><div class="rowline"><span>ยอดเงินใหม่</span><strong id="afterTopup">฿497.00</strong></div><div class="rowline"><span>Transaction Ref.</span><strong id="topupRef">TOP-000000</strong></div></div><button class="btn btn-primary btn-block" onclick="showScreen('paymentScreen','PAYMENT')">กลับไปชำระคำสั่งซื้อ →</button></div>
+        </div>
+
+        <div class="screen" id="paymentSuccessScreen">
+          <div class="center"><div class="symbol success">✓</div><h2>ชำระเงินสำเร็จ!</h2><p>ระบบได้บันทึกธุรกรรมจำลองของคุณแล้ว</p><div class="big-number">฿400.00</div><div class="receipt"><div class="rowline"><span>ร้านค้า</span><strong>UrLogo</strong></div><div class="rowline"><span>Order ID</span><strong id="paidOrder">ORD-20261225-001</strong></div><div class="rowline"><span>Transaction Ref.</span><strong id="paymentRef">PAY-000000</strong></div><div class="rowline"><span>วันที่และเวลา</span><strong id="paidAt">—</strong></div><div class="rowline"><span>ยอดคงเหลือ</span><strong id="finalBalance">฿0.00</strong></div></div><button class="btn btn-dark btn-block" onclick="resetDemo()">เริ่มการทดลองใหม่</button><p class="notice">ปุ่มเริ่มใหม่จะรีเซ็ตยอด Wallet และประวัติธุรกรรมในเบราว์เซอร์นี้</p></div>
+        </div>
+      </section>
+
+      <aside class="card side">
+        <h3>สแกนเพื่อเปิดหน้าชำระเงิน</h3>
+        <div class="qr-wrap"><div id="qr"><div style="font-size:12px;color:#999">กำลังเตรียม QR Code…</div></div><div class="qr-caption">QR Code สำหรับเปิดหน้าคำสั่งซื้อ<br><strong>ORD-20261225-001</strong></div></div>
+        <div class="side-note"><span class="dot"></span><span>ระบบนี้เป็น E-Wallet จำลอง ไม่เชื่อมต่อธนาคารหรือระบบรับชำระเงินจริง</span></div>
+        <div class="warning"><strong>ข้อจำกัดของโหมด HTML ไฟล์เดียว</strong><br>ข้อมูล Wallet และธุรกรรมจะเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น การเปิดผ่านโทรศัพท์หรืออุปกรณ์อื่นจะมีข้อมูลแยกกัน</div>
+      </aside>
+    </div>
+    <div class="footer">© 2026 UrLogo • DEMO PAYMENT SYSTEM</div>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ORDER_ID = 'ORD-20261225-001';
+    const ORDER_AMOUNT = 400;
+    const INITIAL_BALANCE = 297;
+    const STORAGE_KEY = 'urlogo_wallet_demo_v1';
+    let selectedTopup = 0;
+
+    function loadState(){
+      try{
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if(saved && typeof saved.balance === 'number' && Array.isArray(saved.transactions)) return saved;
+      }catch(e){}
+      return {balance:INITIAL_BALANCE, paid:false, transactions:[]};
+    }
+    let state = loadState();
+    const money = n => Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const makeRef = prefix => prefix + '-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+    function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));render();}
+    function render(){
+      document.getElementById('balance').textContent=money(state.balance);
+      document.getElementById('topupBalance').textContent=money(state.balance);
+      document.getElementById('payBtn').disabled=state.paid;
+      document.getElementById('payBtn').textContent=state.paid?'ชำระเงินแล้ว ✓':'ชำระเงิน ฿400.00 →';
+      document.getElementById('historyList').innerHTML=state.transactions.length?state.transactions.slice().reverse().map(t=>`<div class="history-item"><div>${t.type==='TOPUP'?'เติมเงิน Wallet':'ชำระค่าบริการ'}<small>${t.date} • ${t.ref}</small></div><div class="${t.type==='TOPUP'?'positive':'negative'}">${t.type==='TOPUP'?'+':'−'}฿${money(t.amount)}</div></div>`).join(''):'<p class="notice">ยังไม่มีประวัติธุรกรรม</p>';
+    }
+    function showScreen(id,label){
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('stepLabel').textContent='STEP / '+label;
+      if(id==='insufficientScreen'){
+        document.getElementById('shortBalance').textContent='฿'+money(state.balance);
+        document.getElementById('shortfall').textContent='฿'+money(Math.max(0,ORDER_AMOUNT-state.balance));
+      }
+      if(id==='topupScreen') document.getElementById('topupBalance').textContent=money(state.balance);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function payOrder(){
+      if(state.paid){toast('คำสั่งซื้อนี้ชำระเงินแล้ว');return;}
+      if(state.balance<ORDER_AMOUNT){showScreen('insufficientScreen','INSUFFICIENT');return;}
+      state.balance=Number((state.balance-ORDER_AMOUNT).toFixed(2));
+      state.paid=true;
+      const ref=makeRef('PAY');
+      const now=new Date();
+      state.transactions.push({type:'PAYMENT',amount:ORDER_AMOUNT,ref,date:now.toLocaleString('th-TH')});
+      save();
+      document.getElementById('paidOrder').textContent=ORDER_ID;
+      document.getElementById('paymentRef').textContent=ref;
+      document.getElementById('paidAt').textContent=now.toLocaleString('th-TH');
+      document.getElementById('finalBalance').textContent='฿'+money(state.balance);
+      showScreen('paymentSuccessScreen','SUCCESS');
+    }
+    function selectPackage(value,el){
+      selectedTopup=value;
+      document.querySelectorAll('.package').forEach(b=>b.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('customAmount').value='';
+    }
+    function clearPackage(){selectedTopup=0;document.querySelectorAll('.package').forEach(b=>b.classList.remove('selected'));}
+    function confirmTopup(){
+      const custom=Number(document.getElementById('customAmount').value);
+      const amount=custom>0?custom:selectedTopup;
+      if(!Number.isFinite(amount)||amount<=0||amount>100000||!Number.isInteger(amount)){toast('กรุณาระบุจำนวนเงินตั้งแต่ 1–100,000 บาท');return;}
+      state.balance=Number((state.balance+amount).toFixed(2));
+      const ref=makeRef('TOP');
+      state.transactions.push({type:'TOPUP',amount,ref,date:new Date().toLocaleString('th-TH')});
+      save();
+      document.getElementById('addedAmount').textContent='+฿'+money(amount);
+      document.getElementById('afterTopup').textContent='฿'+money(state.balance);
+      document.getElementById('topupRef').textContent=ref;
+      document.getElementById('customAmount').value='';
+      clearPackage();
+      showScreen('topupSuccessScreen','TOP UP SUCCESS');
+    }
+    function resetDemo(){
+      if(!confirm('ต้องการรีเซ็ตยอด Wallet กลับเป็น 297 บาท และล้างประวัติธุรกรรมหรือไม่?'))return;
+      state={balance:INITIAL_BALANCE,paid:false,transactions:[]};
+      save();showScreen('paymentScreen','PAYMENT');toast('รีเซ็ตข้อมูลทดลองแล้ว');
+    }
+    let toastTimer;
+    function toast(msg){
+      const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+      clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+    }
+    function makeQR(){
+      const url=location.href.split('#')[0];
+      const target=url+(url.includes('?')?'&':'?')+'order='+encodeURIComponent(ORDER_ID);
+      const img=document.createElement('img');
+      img.alt='QR Code for UrLogo demo payment';
+      img.src='https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(target);
+      img.onerror=()=>{document.getElementById('qr').innerHTML='<div style="font-size:11px;color:#888;line-height:1.6">ไม่สามารถโหลด QR Code ได้<br>เปิดหน้าเว็บนี้ผ่าน URL เพื่อทดลอง</div>';};
+      document.getElementById('qr').replaceChildren(img);
+    }
+    render();makeQR();
+  </script>
+</body>
+</html>
